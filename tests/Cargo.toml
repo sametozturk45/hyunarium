@@ -1,0 +1,25 @@
+[package]
+name = "hyunarium-tests"
+description = "All tests of the workspace; source folders contain no test code."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+path = "support/lib.rs"
+
+[dependencies]
+hyunarium.path = "../src/app"
+hyunarium-system.workspace = true
+
+[[test]]
+name = "system"
+path = "system/main.rs"
+
+[[test]]
+name = "app"
+path = "app/main.rs"
+
+[lints]
+workspace = true

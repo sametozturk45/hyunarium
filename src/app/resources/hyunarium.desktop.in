@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Hyunarium
+GenericName=System Manager
+GenericName[tr]=Sistem Yöneticisi
+Comment=Monitor and manage your Linux system
+Comment[tr]=Linux sistemini tek yerden izle ve yönet
+Exec=@EXECUTABLE_PATH@
+Icon=hyunarium
+Terminal=false
+Categories=System;Monitor;
+Keywords=system;task;process;fan;temperature;uninstall;cleanup;görev;sıcaklık;kaldır;temizlik;
+StartupWMClass=hyunarium
+StartupNotify=true

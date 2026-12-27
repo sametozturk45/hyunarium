@@ -1,0 +1,31 @@
+[workspace]
+resolver = "3"
+members = ["src/system", "src/app", "tests"]
+
+[workspace.package]
+version = "0.2.0"
+edition = "2024"
+rust-version = "1.88"
+publish = false
+
+# Shared dependencies; member crates refer to them with `workspace = true`.
+[workspace.dependencies]
+iced = { version = "0.14", features = ["canvas", "image", "svg"] }
+rustix = { version = "1", features = ["fs", "param", "process", "system"] }
+serde_json = "1"
+flate2 = "1"
+ksni = { version = "0.3", default-features = false, features = ["async-io", "blocking"] }
+quick-xml = "0.41"
+
+hyunarium-system = { path = "src/system" }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
